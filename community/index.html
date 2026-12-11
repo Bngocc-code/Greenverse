@@ -87,7 +87,63 @@ footer .slide-jump{width:19px!important;height:19px!important;min-width:19px;pad
  footer .slide-jump{width:16px!important;height:16px!important;min-width:16px;font-size:8px!important}
  .deck{padding-bottom:50px!important}
 }
-\n</style>
+\n
+/* Scientific image layout: consistent proportions, spacing, and responsive columns */
+.visual{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+ align-items:stretch;
+ justify-items:stretch;
+ width:100%;
+ max-width:900px;
+ margin:26px auto;
+}
+.visual img{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:16/10;
+ object-fit:cover;
+ object-position:center;
+ min-width:0;
+ border-radius:16px;
+}
+.visual .image-link{
+ width:100%;
+ min-width:0;
+ align-items:stretch;
+ text-align:center;
+}
+.visual .image-link img{
+ width:100%;
+ height:auto;
+ aspect-ratio:16/10;
+ object-fit:cover;
+}
+.grid>.visual{grid-column:1/-1}
+.two>div>img{
+ display:block;
+ width:100%;
+ aspect-ratio:4/3;
+ max-height:none!important;
+ object-fit:cover;
+ object-position:center;
+}
+@media(min-width:900px){
+ .visual:has(.image-link){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .visual{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px auto}
+ .visual img,.visual .image-link img{aspect-ratio:4/3}
+ .visual .image-link span{font-size:12px}
+}
+@media(max-width:440px){
+ .visual{grid-template-columns:1fr}
+ .visual:has(.image-link){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+</style>
 </head>
 <body>
 <div class="deck">
