@@ -29,6 +29,7 @@ ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1
 .small{font-size:15px;color:var(--muted);line-height:1.6}.big-number{font-size:64px;color:var(--lime);font-weight:800;line-height:1}
 @media(max-width:700px){body{overflow:auto}.deck{min-height:100vh;padding:20px 18px}.grid,.two{grid-template-columns:1fr}.tile{min-height:unset}.footer{flex-wrap:wrap}.slide{padding:28px 0}h1{font-size:54px}}
 
+.image-link{border:0;background:transparent;color:var(--mint);padding:0;cursor:pointer;display:flex;flex-direction:column;gap:9px;font:inherit;font-weight:700;transition:transform .25s}.image-link img{display:block;width:clamp(110px,18vw,190px);height:125px;object-fit:cover;border-radius:18px;border:1px solid #527966;box-shadow:0 12px 28px #0005;transition:transform .25s,box-shadow .25s}.image-link:hover{transform:translateY(-7px)}.image-link:hover img,.image-link:focus-visible img{box-shadow:0 0 0 3px var(--lime),0 16px 34px #0007;transform:scale(1.03)}.image-link:focus-visible{outline:none}.image-link span{font-size:13px;letter-spacing:.04em}
 /* Visuals and review game */
 .visual{display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;margin:24px 0}
 .visual img{width:clamp(110px,18vw,190px);height:125px;object-fit:cover;border-radius:18px;border:1px solid #527966;box-shadow:0 12px 28px #0005}
@@ -52,11 +53,11 @@ ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1
 <h1>FOR A BETTER <span class="accent">COMMUNITY</span></h1>
 <p class="lead">Small actions. Kind hearts. Stronger communities.</p>
 <div style="margin-top:28px"><span class="pill">Volunteering</span><span class="pill">Helping others</span><span class="pill">Making a difference</span></div>
-<div class="visual" aria-label="Community volunteering photographs">
-<img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600" alt="Volunteers working together">
-<img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600" alt="People helping their community">
-<img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600" alt="Friends spending time together">
-</div><p class="small" style="margin-top:12px">An English presentation · Grade 10</p>
+<div class="visual" aria-label="Click an image to jump to its topic">
+<button class="image-link" type="button" data-slide="3" aria-label="Open ways we can help"><img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600" alt="Volunteers working together"><span>Ways to help</span></button>
+<button class="image-link" type="button" data-slide="2" aria-label="Open volunteering topic"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600" alt="People helping their community"><span>Volunteering</span></button>
+<button class="image-link" type="button" data-slide="1" aria-label="Open community topic"><img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=600" alt="Friends spending time together"><span>Our community</span></button>
+</div><p class="small" style="margin-top:12px">Tip: click any picture to jump straight to that topic.</p>
 </section>
 <section class="slide">
 <div class="kicker">01 · Getting started</div><h2>What is a <span class="accent">community</span>?</h2>
@@ -111,7 +112,17 @@ ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1
 <p class="lead" style="margin-top:24px">Start with one simple action. Be consistent, respectful, and responsible.</p>
 </section>
 <section class="slide">
-<div class="kicker">07 · Conclusion</div><h2>Be the reason someone smiles <span class="accent">today.</span></h2>
+<div class="kicker">07 · Test your knowledge</div><h2>Quick review <span class="accent">challenge</span></h2>
+<div class="quiz">
+<div class="quiz-meta"><span id="quizProgress">Question 1 of 5</span><span id="quizScore">Score: 0</span></div>
+<p class="quiz-q" id="quizQuestion">Loading question...</p>
+<div class="answers" id="quizAnswers"></div>
+<p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose the best answer.</p>
+<button class="btn primary" id="quizNext" disabled>Next question →</button>
+</div>
+</section>
+<section class="slide">
+<div class="kicker">08 · Conclusion</div><h2>Be the reason someone smiles <span class="accent">today.</span></h2>
 <p class="lead">A better community does not happen by itself. It begins when each of us chooses to care and take action.</p>
 <div class="quote" style="margin-top:30px">“No act of kindness, no matter how small, is ever wasted.”</div>
 <p class="lead" style="margin-top:34px">Thank you for listening!</p>
@@ -162,6 +173,7 @@ document.getElementById('quizNext').addEventListener('click',()=>{
 });
 renderQuiz();
 function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('count').textContent=String(current+1).padStart(2,'0');document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===slides.length-1?'Start again ↻':'Next →';}
+document.querySelectorAll('.image-link').forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.slide))));
 document.getElementById('prev').addEventListener('click',()=>show(current-1));
 document.getElementById('next').addEventListener('click',()=>show(current===slides.length-1?0:current+1));
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(current===slides.length-1?0:current+1)}if(e.key==='ArrowLeft')show(current-1)});
