@@ -24,7 +24,7 @@ h2{font-size:clamp(36px,5vw,60px);letter-spacing:-.045em;line-height:1.05;margin
 ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1.5}
 .pill{display:inline-block;border:1px solid #527966;border-radius:999px;padding:8px 13px;color:var(--mint);margin:6px 6px 0 0;font-size:14px}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:18px;border-top:1px solid #315447;padding-top:16px;color:var(--muted);font-size:13px}
-.controls{display:flex;gap:10px;align-items:center}.btn{border:1px solid #557867;background:#15392e;color:#effff3;padding:11px 17px;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s}.btn:hover{background:var(--lime);color:#10251d;transform:translateY(-2px)}.btn.primary{background:var(--lime);color:#10251d;border-color:var(--lime)}
+.controls{display:flex;gap:10px;align-items:center}.slide-nav{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:12px}.slide-jump{border:1px solid #557867;background:#15392e;color:#d7e9de;width:34px;height:34px;border-radius:50%;font-weight:700;cursor:pointer}.slide-jump:hover,.slide-jump.active{background:var(--lime);border-color:var(--lime);color:#10251d}.slide-jump:focus-visible{outline:2px solid white;outline-offset:3px}.btn{border:1px solid #557867;background:#15392e;color:#effff3;padding:11px 17px;border-radius:999px;font-weight:700;cursor:pointer;transition:.2s}.btn:hover{background:var(--lime);color:#10251d;transform:translateY(-2px)}.btn.primary{background:var(--lime);color:#10251d;border-color:var(--lime)}
 .progress{height:4px;background:#254338;border-radius:8px;overflow:hidden;margin-top:15px}.bar{height:100%;width:12.5%;background:var(--lime);transition:width .3s}
 .small{font-size:15px;color:var(--muted);line-height:1.6}.big-number{font-size:64px;color:var(--lime);font-weight:800;line-height:1}
 @media(max-width:700px){body{overflow:auto}.deck{min-height:100vh;padding:20px 18px}.grid,.two{grid-template-columns:1fr}.tile{min-height:unset}.footer{flex-wrap:wrap}.slide{padding:28px 0}h1{font-size:54px}}
@@ -114,7 +114,16 @@ ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1
 <p class="lead" style="margin-top:24px">Start with one simple action. Be consistent, respectful, and responsible.</p><div class="visual"><img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1000" alt="Volunteers supporting people"><img src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?w=1000" alt="Children learning together"></div>
 </section>
 <section class="slide">
-<div class="kicker">07 · Test your knowledge</div><h2>Quick review <span class="accent">challenge</span></h2>
+<div class="kicker">07 · Lesson video</div><h2>Watch and <span class="accent">learn</span></h2>
+<p class="lead">English 10 · Unit 4: For a Better Community — Reading</p>
+<div style="position:relative;width:100%;aspect-ratio:16/9;max-width:900px;margin:24px auto;border:1px solid #527966;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px #0006">
+<iframe src="https://www.youtube-nocookie.com/embed/6vZmfJQ5HL8" title="Grade 10 English Unit 4 Reading - Global Success" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="small">Watch the explanation, take notes on the volunteering activities, and review the new vocabulary.</p>
+<p class="small">Video: ZIM Academy · Grade 10 English Unit 4: Reading</p>
+</section>
+<section class="slide">
+<div class="kicker">08 · Test your knowledge</div><h2>Quick review <span class="accent">challenge</span></h2>
 <div class="quiz">
 <div class="quiz-meta"><span id="quizProgress">Question 1 of 5</span><span id="quizScore">Score: 0</span></div>
 <p class="quiz-q" id="quizQuestion">Loading question...</p>
@@ -124,19 +133,22 @@ ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1
 </div>
 </section>
 <section class="slide">
-<div class="kicker">08 · Conclusion</div><h2>Be the reason someone smiles <span class="accent">today.</span></h2>
+<div class="kicker">09 · Conclusion</div><h2>Be the reason someone smiles <span class="accent">today.</span></h2>
 <p class="lead">A better community does not happen by itself. It begins when each of us chooses to care and take action.</p>
 <div class="quote" style="margin-top:30px">“No act of kindness, no matter how small, is ever wasted.”</div>
 <p class="lead" style="margin-top:34px">Thank you for listening!</p>
 </section>
 </main>
 <footer>
-<div><span id="count">01</span> / 09 <div class="progress"><div class="bar" id="bar"></div></div></div>
+<div><span id="count">01</span> / 10 <div class="progress"><div class="bar" id="bar"></div></div></div>
 <div class="controls"><button class="btn" id="prev" aria-label="Previous slide">← Back</button><button class="btn primary" id="next">Next →</button></div>
+<nav class="slide-nav" id="slideNav" aria-label="Choose a slide"></nav>
 </footer>
 </div>
 <script>
 const slides=[...document.querySelectorAll('.slide')];let current=0;
+const slideNav=document.getElementById('slideNav');
+slides.forEach((slide,i)=>{const b=document.createElement('button');b.type='button';b.className='slide-jump';b.textContent=String(i+1);b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',()=>show(i));slideNav.appendChild(b)});
 const questions=[
 {q:"What does “volunteer” mean?",a:["To help without expecting payment","To ask for a salary","To organise a competition","To travel abroad"],c:0,why:"A volunteer gives time and effort to help others freely."},
 {q:"Which phrase means “collect money for a cause”?",a:["Take part in","Raise funds","Look after","Give up"],c:1,why:"“Raise funds” means to collect money for a particular purpose."},
@@ -174,7 +186,7 @@ document.getElementById('quizNext').addEventListener('click',()=>{
  document.getElementById('quizNext').onclick=()=>{qIndex=0;score=0;document.getElementById('quizNext').onclick=null;renderQuiz()};}
 });
 renderQuiz();
-function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('count').textContent=String(current+1).padStart(2,'0');document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===slides.length-1?'Start again ↻':'Next →';}
+function show(n){current=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===current));document.getElementById('count').textContent=String(current+1).padStart(2,'0');document.getElementById('bar').style.width=((current+1)/slides.length*100)+'%';document.querySelectorAll('.slide-jump').forEach((b,i)=>{b.classList.toggle('active',i===current);if(i===current)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===slides.length-1?'Start again ↻':'Next →';}
 document.querySelectorAll('.image-link').forEach(button=>button.addEventListener('click',()=>show(Number(button.dataset.slide))));
 document.getElementById('prev').addEventListener('click',()=>show(current-1));
 document.getElementById('next').addEventListener('click',()=>show(current===slides.length-1?0:current+1));
