@@ -143,6 +143,62 @@ footer .slide-jump{width:19px!important;height:19px!important;min-width:19px;pad
  .visual:has(.image-link){grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+
+/* Final image layout polish */
+.visual{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(10px,2vw,18px);
+  width:100%;
+  max-width:860px;
+  margin:26px auto;
+  align-items:stretch;
+}
+.visual > img,
+.visual .image-link img{
+  width:100%;
+  height:clamp(150px,19vw,220px);
+  aspect-ratio:16/10;
+  object-fit:cover;
+  object-position:center;
+  border-radius:16px;
+  display:block;
+}
+.visual .image-link{
+  width:100%;
+  min-width:0;
+  align-items:stretch;
+  text-align:center;
+  gap:10px;
+}
+.visual .image-link span{
+  text-align:center;
+  line-height:1.35;
+}
+.visual:has(.image-link){grid-template-columns:repeat(3,minmax(0,1fr));}
+.grid > .visual{
+  grid-column:1/-1;
+  width:100%;
+  max-width:860px;
+  margin:12px auto 0;
+}
+.two > div:last-child > img{
+  width:100%;
+  max-height:300px;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  border-radius:20px;
+}
+@media(max-width:700px){
+  .visual{gap:10px;margin:18px auto;}
+  .visual > img,.visual .image-link img{height:auto;aspect-ratio:4/3;}
+  .visual:has(.image-link){grid-template-columns:repeat(3,minmax(0,1fr));}
+  .visual .image-link span{font-size:11px;}
+}
+@media(max-width:440px){
+  .visual:has(.image-link){grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+
 </style>
 </head>
 <body>
