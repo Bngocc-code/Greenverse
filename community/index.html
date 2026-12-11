@@ -6,8 +6,8 @@
 <title>For a Better Community | English 10</title>
 <style>
 :root{--bg:#071b18;--panel:#102b25;--mint:#b8f2d2;--lime:#d7f58a;--muted:#b4c9be;--line:#315447}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 10%,#1d4938 0,transparent 34%),linear-gradient(135deg,#061512,#0c2821 60%,#102f27);color:#f4fff7;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;min-height:100vh;overflow:hidden}
-.deck{min-height:100vh;display:flex;flex-direction:column;padding:28px clamp(18px,5vw,72px) 22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 10%,#1d4938 0,transparent 34%),linear-gradient(135deg,#061512,#0c2821 60%,#102f27);color:#f4fff7;font-family:Inter,ui-sans-serif,system-ui,Arial,sans-serif;min-height:100vh;overflow-x:hidden;overflow-y:auto}
+.deck{min-height:100vh;display:flex;flex-direction:column;padding:28px clamp(18px,5vw,72px) 125px}
 .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
 .brand{display:flex;gap:10px;align-items:center}.dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 18px #d7f58a}
 main{flex:1;display:grid;place-items:center}.slide{width:min(100%,1050px);display:none;animation:appear .45s ease}.slide.active{display:block}
@@ -28,6 +28,11 @@ ul{padding-left:22px}li{margin:10px 0;color:#d5e8dc;font-size:18px;line-height:1
 .progress{height:4px;background:#254338;border-radius:8px;overflow:hidden;margin-top:15px}.bar{height:100%;width:12.5%;background:var(--lime);transition:width .3s}
 .small{font-size:15px;color:var(--muted);line-height:1.6}.big-number{font-size:64px;color:var(--lime);font-weight:800;line-height:1}
 @media(max-width:700px){body{overflow:auto}.deck{min-height:100vh;padding:20px 18px}.grid,.two{grid-template-columns:1fr}.tile{min-height:unset}.footer{flex-wrap:wrap}.slide{padding:28px 0}h1{font-size:54px}}
+
+/* Keep slide controls visible on every screen */
+footer{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px clamp(18px,5vw,72px);background:rgba(5,22,18,.97);border-top:1px solid #315447;box-shadow:0 -8px 28px #0005;backdrop-filter:blur(12px)}
+footer>div:first-child{min-width:120px}.progress{width:140px;margin-top:7px}.controls{margin-left:auto}.slide-nav{order:3;width:100%;margin:0;gap:6px}.slide-jump{width:32px;height:32px}
+@media(max-width:700px){.deck{padding:18px 18px 150px}.slide-nav{justify-content:center}.controls{margin-left:0}.progress{width:100px}footer{justify-content:center;padding:9px 12px;gap:8px}footer>div:first-child{margin-right:auto}.slide-jump{width:29px;height:29px;font-size:12px}}
 
 .image-link{border:0;background:transparent;color:var(--mint);padding:0;cursor:pointer;display:flex;flex-direction:column;gap:9px;font:inherit;font-weight:700;transition:transform .25s}.image-link img{display:block;width:clamp(190px,27vw,300px);height:clamp(145px,19vw,205px);object-fit:cover;border-radius:18px;border:1px solid #527966;box-shadow:0 12px 28px #0005;transition:transform .25s,box-shadow .25s}.image-link:hover{transform:translateY(-7px)}.image-link:hover img,.image-link:focus-visible img{box-shadow:0 0 0 3px var(--lime),0 16px 34px #0007;transform:scale(1.03)}.image-link:focus-visible{outline:none}.image-link span{font-size:13px;letter-spacing:.04em}
 /* Visuals and review game */
